@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-10
+
 ### Added
 - `PorinCrypto` pure `CryptoKit` target: `Ed25519` identity keys, `SessionHandshake` (`porin-e2e-v1` ephemeral `X25519` + SIGMA transcript verification + monotonic `uint64` `ChaChaPoly` records), and `SealedPushBox` (`porin-push-v1` envelope primitives).
 - `SharedKit` Swift 6 strict-concurrency core: `MuxFrame` (`32 KiB` chunking, `256 KiB` credit flow control), `ControlMessage` / `IPCProtocol`, `DualStackLoopbackProxy` (`127.0.0.1` + `[::1]` `BoundOrigin`, `Accept & Hold`, `NonMutatingHttpTap`), `ForwardGrant`, `ValidatedHandoffURL`, `UnprivilegedPort` / `PortPolicy`, `SecretSink`, `RedirectUriPortExtractor`, `PeerStore`, and `WebSocketRelayClient`.
