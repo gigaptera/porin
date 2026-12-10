@@ -4,6 +4,8 @@ Harness-agnostic remote browser handoff & `localhost` loopback bridge between a 
 
 Security & Trust Model: [SECURITY.md](./SECURITY.md) · [docs/threat-model.md](./docs/threat-model.md) · [DESIGN.md](./DESIGN.md)
 
+**Download**: [iPhone on the App Store](https://apps.apple.com/app/id6845595204) · [macOS App & CLI Releases](https://github.com/gigaptera/porin/releases/latest)
+
 ```text
 CLI / DevServer ──(local IPC)──> MacApp ══(WSS + CryptoKit E2EE)══> Cloudflare Relay DO
                                                                            │ (ciphertext only)
@@ -11,6 +13,8 @@ iPhone SFSafariViewController <──(127.0.0.1 / ::1)── iOSApp <═══�
 ```
 
 ## Quickstart
+
+Install **porin** on iPhone from the [App Store](https://apps.apple.com/app/id6845595204) and download the notarized macOS app & CLI from [GitHub Releases](https://github.com/gigaptera/porin/releases/latest), or build from source:
 
 ```sh
 git clone https://github.com/gigaptera/porin.git && cd porin
@@ -63,5 +67,6 @@ porin open "http://localhost:5173" --title "Vite Preview" --wait --timeout 300
 - [DESIGN.md](./DESIGN.md) — Full audited architecture specification
 - [CHANGELOG.md](./CHANGELOG.md) — Release and development history
 - [SECURITY.md](./SECURITY.md) — Vulnerability reporting policy
+- [PRIVACY.md](./PRIVACY.md) — Privacy policy (no data collection)
 - [docs/threat-model.md](./docs/threat-model.md) — Cryptographic & metadata trust boundaries
 - Licensed under the **Apache License 2.0** ([LICENSE](./LICENSE), [NOTICE](./NOTICE)).
