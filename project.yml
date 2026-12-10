@@ -5,6 +5,7 @@ options:
     macOS: "15.0"
     iOS: "18.0"
   defaultConfig: Debug
+  postGenCommand: python3 scripts/patch_icon_filetype.py porin.xcodeproj/project.pbxproj
 
 packages:
   SharedKit:
@@ -77,12 +78,21 @@ targets:
         excludes:
           - Info.plist
           - "*.entitlements"
+      - path: Resources/AppIcon.icon
+        type: folder
+        buildPhase: resources
     info:
       path: Apps/iOSApp/Info.plist
       properties:
+        CFBundleDisplayName: porin
         CFBundleShortVersionString: "$(MARKETING_VERSION)"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        ITSAppUsesNonExemptEncryption: false
         UILaunchScreen: {}
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
         PorinRelayHost: "$(RELAY_HOST)"
         NSCameraUsageDescription: "Scan a QR code from your Mac to pair with porin."
         CFBundleURLTypes:
@@ -104,6 +114,8 @@ targets:
         RELAY_HOST: porin.gigaptera.com
         SWIFT_VERSION: "6.0"
         GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        TARGETED_DEVICE_FAMILY: "1"
         CODE_SIGN_ENTITLEMENTS: Apps/iOSApp/iOSApp.entitlements
         SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
     dependencies:

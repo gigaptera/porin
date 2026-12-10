@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="arrowGrad" x1="15%" y1="85%" x2="85%" y2="15%">
+      <stop offset="0%" stop-color="#F0FFFC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <path d="M 460.35 600.42 A 24.96 24.96 0 0 1 425.05 600.42 L 423.58 598.95 A 24.96 24.96 0 0 1 423.58 563.65 L 663.05 324.18 A 15.00 15.00 0 0 0 660.70 301.06 L 641.49 288.38 A 13.15 13.15 0 0 1 647.68 264.31 L 746.00 256.48 A 20.00 20.00 0 0 1 767.52 278.00 L 759.69 376.32 A 13.15 13.15 0 0 1 735.62 382.51 L 722.94 363.30 A 15.00 15.00 0 0 0 699.82 360.95 L 460.35 600.42 Z" fill="url(#arrowGrad)"/>
+</svg>

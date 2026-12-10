@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="outerGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#9CF7EA"/>
+      <stop offset="100%" stop-color="#3ED1C5"/>
+    </linearGradient>
+  </defs>
+  <path d="M 863.92 404.41 A 368.00 368.00 0 1 1 619.59 160.08 A 26.00 26.00 0 0 1 604.39 209.81 A 316.00 316.00 0 1 0 814.19 419.61 A 26.00 26.00 0 0 1 863.92 404.41 Z" fill="url(#outerGrad)"/>
+</svg>

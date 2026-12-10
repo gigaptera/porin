@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="wallGrad" x1="15%" y1="15%" x2="85%" y2="85%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E6FAF7"/>
+    </linearGradient>
+  </defs>
+  <path d="M 250.64 530.28 A 262.00 262.00 0 0 1 530.28 250.64 A 42.00 42.00 0 0 1 524.42 334.43 A 178.00 178.00 0 0 0 334.43 524.42 A 42.00 42.00 0 0 1 250.64 530.28 Z M 773.36 493.72 A 262.00 262.00 0 0 1 493.72 773.36 A 42.00 42.00 0 0 1 499.58 689.57 A 178.00 178.00 0 0 0 689.57 499.58 A 42.00 42.00 0 0 1 773.36 493.72 Z" fill="url(#wallGrad)"/>
+</svg>
