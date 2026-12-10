@@ -1,0 +1,29 @@
+# Copy to Workers/relay/wrangler.toml and customize your domain/IDs.
+# Workers/relay/wrangler.toml is gitignored.
+
+name = "porin-relay"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+
+# Uncomment and customize for custom domain routing on Cloudflare:
+# routes = [
+#   { pattern = "porin.gigaptera.com", custom_domain = true }
+# ]
+
+[durable_objects]
+bindings = [
+  { name = "PORIN_RELAY", class_name = "PorinRelayDO" }
+]
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["PorinRelayDO"]
+
+[vars]
+BUNDLE_ID = "com.gigaptera.porin"
+APPLE_TEAM_ID = ""
+# Comma-separated base64url Ed25519 public keys of your authorized Macs (REQUIRED; empty fails closed with 403).
+ALLOWED_MAC_IDS = ""
+# Optional comma-separated base64url Ed25519 public keys of paired iOS peers.
+# Recommended: set ALLOWED_CLIENT_IDS after initial pairing to reject unconnected phones at the edge.
+ALLOWED_CLIENT_IDS = ""

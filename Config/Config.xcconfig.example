@@ -1,0 +1,7 @@
+// Copy to Config/Config.xcconfig and fill in your personal Apple Developer Team ID.
+// Config/Config.xcconfig is gitignored.
+
+DEVELOPMENT_TEAM =
+BUNDLE_ID_PREFIX = com.gigaptera.porin
+RELAY_HOST = porin.gigaptera.com
+APP_GROUP_ID = group.com.gigaptera.porin

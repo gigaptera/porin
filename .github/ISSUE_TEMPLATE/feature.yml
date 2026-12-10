@@ -1,0 +1,25 @@
+name: Feature Request
+description: Propose a focused enhancement aligned with porin's scope
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem / Use Case
+      description: What concrete workflow is blocked or cumbersome today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed Solution
+      description: Minimal API, CLI, or UX change that solves it
+    validations:
+      required: true
+  - type: checkboxes
+    id: nongoals
+    attributes:
+      label: Scope Check
+      options:
+        - label: I checked the Non-Goals in README.md and docs/threat-model.md
+          required: true

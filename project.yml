@@ -1,0 +1,127 @@
+name: porin
+options:
+  bundleIdPrefix: com.gigaptera.porin
+  deploymentTarget:
+    macOS: "15.0"
+    iOS: "18.0"
+  defaultConfig: Debug
+
+packages:
+  SharedKit:
+    path: Packages/SharedKit
+
+targets:
+  MacApp:
+    type: application
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: Apps/MacApp
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+    info:
+      path: Apps/MacApp/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        LSUIElement: true
+        PorinRelayHost: "$(RELAY_HOST)"
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Viewer
+            CFBundleURLName: com.gigaptera.porin.mac
+            CFBundleURLSchemes:
+              - porin
+              - http
+              - https
+    entitlements:
+      path: Apps/MacApp/MacApp.entitlements
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gigaptera.porin.mac
+        PRODUCT_NAME: porin
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        RELAY_HOST: porin.gigaptera.com
+        SWIFT_VERSION: "6.0"
+        ENABLE_APP_SANDBOX: NO
+        ENABLE_HARDENED_RUNTIME: YES
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Apps/MacApp/MacApp.entitlements
+    dependencies:
+      - package: SharedKit
+        product: SharedKit
+      - package: SharedKit
+        product: PorinCrypto
+
+  porin:
+    type: tool
+    platform: macOS
+    deploymentTarget: "15.0"
+    sources:
+      - path: CLI/porin
+    settings:
+      base:
+        PRODUCT_NAME: porin
+        SWIFT_VERSION: "6.0"
+    dependencies:
+      - package: SharedKit
+        product: SharedKit
+
+  iOSApp:
+    type: application
+    platform: iOS
+    deploymentTarget: "18.0"
+    sources:
+      - path: Apps/iOSApp
+        excludes:
+          - Info.plist
+          - "*.entitlements"
+    info:
+      path: Apps/iOSApp/Info.plist
+      properties:
+        CFBundleShortVersionString: "$(MARKETING_VERSION)"
+        CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
+        UILaunchScreen: {}
+        PorinRelayHost: "$(RELAY_HOST)"
+        NSCameraUsageDescription: "Scan a QR code from your Mac to pair with porin."
+        CFBundleURLTypes:
+          - CFBundleTypeRole: Editor
+            CFBundleURLName: com.gigaptera.porin
+            CFBundleURLSchemes:
+              - porin
+    entitlements:
+      path: Apps/iOSApp/iOSApp.entitlements
+      properties:
+        com.apple.developer.associated-domains:
+          - "applinks:$(RELAY_HOST)"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.gigaptera.porin
+        PRODUCT_NAME: porin
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        RELAY_HOST: porin.gigaptera.com
+        SWIFT_VERSION: "6.0"
+        GENERATE_INFOPLIST_FILE: NO
+        CODE_SIGN_ENTITLEMENTS: Apps/iOSApp/iOSApp.entitlements
+        SUPPORTED_PLATFORMS: "iphoneos iphonesimulator"
+    dependencies:
+      - package: SharedKit
+        product: SharedKit
+      - package: SharedKit
+        product: PorinCrypto
+
+schemes:
+  MacApp:
+    build:
+      targets:
+        MacApp: all
+  porin:
+    build:
+      targets:
+        porin: all
+  iOSApp:
+    build:
+      targets:
+        iOSApp: all

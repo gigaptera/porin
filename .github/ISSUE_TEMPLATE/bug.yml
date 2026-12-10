@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a reproducible bug in porin
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: Version / OS
+      description: Output of `porin --version` and your macOS / iOS versions
+      placeholder: "porin 0.1.0 / macOS 15.x / iOS 18.x"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - MacApp
+        - CLI/porin
+        - iOSApp
+        - Workers/relay
+        - SharedKit/PorinCrypto
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Minimal Reproduction Steps
+      placeholder: |
+        1. Run `...`
+        2. Observe `...`
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Command Output / Logs
+      render: text

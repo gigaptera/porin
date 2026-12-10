@@ -1,0 +1,15 @@
+.DS_Store
+.build/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/xcuserdata/
+xcuserdata/
+Config/Config.xcconfig
+Workers/relay/wrangler.toml
+Workers/relay/.dev.vars
+Workers/relay/node_modules/
+node_modules/
+.env
+*.p8
+*.p12
+*.mobileprovision
