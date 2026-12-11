@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.1] - 2026-12-11
+
+### Changed
+- **MacApp Icon & Menu Bar Icon**: Bundled `Resources/AppIcon.icon` into `MacApp` and replaced the menu bar extra symbol with `PorinMenuBarIcon`, drawn from exact 1:1 SVG closed paths of `AppIcon.icon`.
+- **Mac Menu Bar Popover**: Replaced the cramped inline segmented `Picker` and unbalanced `...` footer links in `MenuBarPopoverView` with a full-width icon-paired `Routing` control (`Auto` / `Phone` / `Mac`), compact capsule `Send` pills for active localhost ports, and an evenly balanced 3-button footer (`Diagnostics` / `Settings` / `Quit`).
+- **iOS QR Pairing & Pre-Launch Confirm**: Added mint viewfinder corner reticle, immediate haptic feedback, `.ultraThinMaterial` `Pairing…` progress overlay, in-sheet error banner + `Scan Again` with 3.5s duplicate cooldown, proper `.notDetermined` camera permission handling, and clean session teardown on dismiss in `QRScannerView`; shortened confirm sheet title to `Confirm` and added tap-to-copy + `Copies on Open` feedback in `PreLaunchConfirmView`.
+
 ## [0.1.0] - 2026-12-10
 
 ### Added

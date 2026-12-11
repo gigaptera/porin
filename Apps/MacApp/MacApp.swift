@@ -19,9 +19,12 @@ struct PorinMacApp: App {
     }
 
     var body: some Scene {
-        MenuBarExtra("porin", systemImage: "point.3.connected.trianglepath.dotted") {
+        MenuBarExtra {
             MenuBarPopoverView(state: appState)
                 .preferredColorScheme(appearance.colorScheme)
+        } label: {
+            Image(nsImage: PorinMenuBarIcon.templateImage())
+                .accessibilityLabel("porin")
         }
         .menuBarExtraStyle(.window)
 

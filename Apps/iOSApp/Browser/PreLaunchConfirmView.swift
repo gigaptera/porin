@@ -1,11 +1,16 @@
 import SharedKit
 import SwiftUI
+import UIKit
+import UniformTypeIdentifiers
 
 struct PreLaunchConfirmView: View {
     let request: OpenUrlPayload
     let peerName: String
     let onConfirm: () -> Void
     let onCancel: () -> Void
+
+    @State private var copiedCode = false
+    @State private var resetCopiedTask: Task<Void, Never>?
 
     var body: some View {
         NavigationStack {
@@ -51,20 +56,34 @@ struct PreLaunchConfirmView: View {
                 }
 
                 if let code = request.copyCode, !code.isEmpty {
-                    Section("Verification Code (Auto-Copied · 5 min)") {
-                        HStack {
-                            Text(code)
-                                .font(.system(.title3, design: .monospaced))
-                                .fontWeight(.bold)
-                            Spacer()
-                            Label("Local Only", systemImage: "lock.shield")
-                                .font(.caption)
-                                .foregroundStyle(.secondary)
+                    Section("Verification Code (Copies on Open · 5 min)") {
+                        Button {
+                            copyCodeNow(code)
+                        } label: {
+                            HStack {
+                                Text(code)
+                                    .font(.system(.title3, design: .monospaced))
+                                    .fontWeight(.bold)
+                                    .foregroundStyle(.primary)
+                                Spacer()
+                                if copiedCode {
+                                    Label("Copied", systemImage: "checkmark.circle.fill")
+                                        .font(.caption)
+                                        .fontWeight(.medium)
+                                        .foregroundStyle(.green)
+                                } else {
+                                    Label("Tap to Copy", systemImage: "doc.on.doc")
+                                        .font(.caption)
+                                        .foregroundStyle(.secondary)
+                                }
+                            }
+                            .contentShape(Rectangle())
                         }
+                        .buttonStyle(.plain)
                     }
                 }
             }
-            .navigationTitle("Confirm Before Opening")
+            .navigationTitle("Confirm")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
@@ -75,7 +94,29 @@ struct PreLaunchConfirmView: View {
                         .fontWeight(.semibold)
                 }
             }
+            .onDisappear {
+                resetCopiedTask?.cancel()
+                resetCopiedTask = nil
+            }
         }
         .presentationDetents([.medium])
+    }
+
+    private func copyCodeNow(_ code: String) {
+        UIPasteboard.general.setItems(
+            [[UTType.plainText.identifier: code]],
+            options: [
+                .localOnly: true,
+                .expirationDate: Date().addingTimeInterval(300),
+            ]
+        )
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+        copiedCode = true
+        resetCopiedTask?.cancel()
+        resetCopiedTask = Task {
+            try? await Task.sleep(nanoseconds: 2_000_000_000)
+            guard !Task.isCancelled else { return }
+            copiedCode = false
+        }
     }
 }

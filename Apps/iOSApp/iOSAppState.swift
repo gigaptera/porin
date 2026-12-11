@@ -12,6 +12,12 @@ public struct ToastMessage: Sendable, Equatable, Identifiable {
     public let isError: Bool
 }
 
+public enum PairingSheetPhase: Equatable, Sendable {
+    case scanning
+    case pairing(macName: String?)
+    case failed(String)
+}
+
 @MainActor
 @Observable
 public final class PorinIOSAppState {
@@ -48,6 +54,7 @@ public final class PorinIOSAppState {
     }
     public var pendingPairingTicket: PairingTicket?
     public var isShowingPairingSheet = false
+    public private(set) var pairingSheetPhase: PairingSheetPhase = .scanning
     public var toastMessage: ToastMessage?
     public private(set) var pendingHandoff: PendingHandoffTarget?
 
@@ -298,8 +305,67 @@ public final class PorinIOSAppState {
             let ticket = try PairingTicket(rawString: raw)
             startPairing(with: ticket)
         } catch {
-            showToast("Invalid pairing ticket", isError: true)
+            failPairing(Self.pairingFailureMessage(for: error))
         }
+    }
+
+    public func resetPairingSheetState() {
+        if case .pairing = pairingSheetPhase {
+            return
+        }
+        pairingSheetPhase = .scanning
+    }
+
+    public func cancelActivePairingIfNeeded() {
+        guard case .pairing = pairingSheetPhase else {
+            if case .failed = pairingSheetPhase {
+                pairingSheetPhase = .scanning
+            }
+            return
+        }
+        pairingTask?.cancel()
+        pairingTask = nil
+        activePairingAttemptToken = nil
+        pairingSheetPhase = .scanning
+        if !pairedPeers.isEmpty {
+            reconnectIfPaired()
+        } else {
+            tunnelState = .disconnected
+        }
+    }
+
+    private func failPairing(_ message: String) {
+        pairingSheetPhase = .failed(message)
+        if !isShowingPairingSheet {
+            showToast(message, isError: true)
+        }
+    }
+
+    private static func pairingFailureMessage(for error: Error) -> String {
+        if error is PairingTicketError {
+            return "Invalid pairing ticket — scan a fresh QR code from your Mac."
+        }
+        if let transport = error as? TransportError {
+            switch transport {
+            case .invalidRelayHost:
+                return "Invalid relay host in pairing ticket."
+            case .notConnected:
+                return "Could not reach your Mac's pairing session. Refresh the QR code and try again."
+            case .handshakeTimeout:
+                return "Pairing timed out. Refresh the QR code on your Mac and try again."
+            case let .pairingRejected(reason):
+                let trimmed = reason.trimmingCharacters(in: .whitespacesAndNewlines)
+                return trimmed.isEmpty
+                    ? "Pairing was rejected by the Mac (the ticket may have expired)."
+                    : "Pairing rejected: \(trimmed)"
+            case .invalidHandshakeFrame, .invalidControlJSON:
+                return "Unexpected pairing response from Mac. Refresh the QR code and try again."
+            }
+        }
+        if error is PeerStoreError {
+            return "Failed to save paired Mac securely: \(error.localizedDescription)"
+        }
+        return "Pairing failed: \(error.localizedDescription)"
     }
 
     private func teardownActiveSession() {
@@ -342,17 +408,18 @@ public final class PorinIOSAppState {
 
     private func startPairing(with ticket: PairingTicket) {
         guard identityBootstrapped else {
-            showToast("Key store unavailable; cannot pair", isError: true)
+            failPairing("Key store unavailable; cannot pair")
             return
         }
         guard let attemptToken = peerStoreCoordinator.tryBeginPairingAttempt() else {
-            showToast("Finishing pairing save — try again", isError: true)
+            failPairing("Finishing pairing save — try again")
             return
         }
 
         pairingTask?.cancel()
         teardownActiveSession()
         activePairingAttemptToken = attemptToken
+        pairingSheetPhase = .pairing(macName: ticket.macName)
         let expectedRevocationSeq = peerStoreCoordinator.revocationSequence(for: ticket.macPublicKey)
 
         let localId = identity
@@ -376,7 +443,7 @@ public final class PorinIOSAppState {
                     guard let self, self.activePairingAttemptToken == attemptToken else { return }
                     self.activePairingAttemptToken = nil
                     self.tunnelState = .disconnected
-                    self.showToast("Invalid relay host", isError: true)
+                    self.failPairing("Invalid relay host in pairing ticket.")
                 }
                 return
             }
@@ -419,6 +486,7 @@ public final class PorinIOSAppState {
                         return
                     }
                     self.activePairingAttemptToken = nil
+                    self.pairingSheetPhase = .scanning
                     self.applyPeerSnapshot(commitResult.snapshot)
                     self.isShowingPairingSheet = false
                     self.showToast("Paired with \(peer.name)", isError: false)
@@ -432,7 +500,7 @@ public final class PorinIOSAppState {
                         self.tunnelState = .restartRequired(reason: "Peer store recovery failed")
                     }
                     if error is PeerStoreError || isActive {
-                        self.showToast("Failed to save paired Mac: \(error.localizedDescription)", isError: true)
+                        self.failPairing(Self.pairingFailureMessage(for: error))
                     }
                     if isActive && !(error is PeerStoreError) {
                         if !self.pairedPeers.isEmpty {
@@ -446,7 +514,7 @@ public final class PorinIOSAppState {
                 await wsChannel.close()
                 guard let self, self.activePairingAttemptToken == attemptToken else { return }
                 self.activePairingAttemptToken = nil
-                self.showToast("Pairing failed: \(error)", isError: true)
+                self.failPairing(Self.pairingFailureMessage(for: error))
                 if !self.pairedPeers.isEmpty {
                     self.reconnectIfPaired()
                 } else {

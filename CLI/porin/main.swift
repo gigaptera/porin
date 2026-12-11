@@ -3,7 +3,7 @@ import Foundation
 import SharedKit
 
 struct PorinCLI {
-    static let version = "0.1.0"
+    static let version = "0.1.1"
 
     static func main() {
         Darwin.signal(SIGPIPE, SIG_IGN)
